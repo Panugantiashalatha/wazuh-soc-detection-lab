@@ -1,0 +1,22 @@
+<!--
+  PROPOSED, UNTESTED. Do not rely on this until validated with wazuh-logtest.
+  Idea: several different destination ports from one source within seconds,
+  built on the generic Windows audit-failure rule 60104.
+  Custom rule IDs use 100000+. Renumbered 100200 (was 100100, which the deployed Day 7 rule uses).
+-->
+<group name="windows,network_scan,">
+
+  <rule id="100200" level="8" frequency="5" timeframe="30">
+    <if_matched_sid>60104</if_matched_sid>
+    <field name="win.system.eventID">^5152$</field>
+    <!-- ignore multicast discovery noise such as SSDP 239.255.255.250 -->
+    <field name="win.eventdata.destAddress" negate="yes">^239\.</field>
+    <same_field>win.eventdata.sourceAddress</same_field>
+    <different_field>win.eventdata.destPort</different_field>
+    <description>Possible port scan: multiple destination ports blocked from one source</description>
+    <mitre>
+      <id>T1046</id>
+    </mitre>
+  </rule>
+
+</group>

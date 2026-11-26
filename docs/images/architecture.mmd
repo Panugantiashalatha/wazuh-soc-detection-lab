@@ -1,0 +1,9 @@
+flowchart LR
+  subgraph NAT["VMware Workstation NAT network 192.168.235.0/24 (gateway .2)"]
+    K["Kali Linux<br/>192.168.235.131<br/>attacker / testing"]
+    W["Windows 11 (soc-Target)<br/>192.168.235.130<br/>Sysmon + Wazuh agent 001"]
+    M["Ubuntu (ubutun)<br/>192.168.235.129<br/>Wazuh manager + indexer + dashboard"]
+  end
+  K -- "Nmap TCP scan (Day 9)" --> W
+  W -- "agent events, TCP 1514" --> M
+  A(["Analyst browser<br/>Wazuh Dashboard (HTTPS)"]) --> M

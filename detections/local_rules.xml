@@ -1,0 +1,14 @@
+<!--
+  Day 7: first custom rule. Deployed in /var/ossec/etc/rules/local_rules.xml on the lab manager.
+  It matches a harmless test marker to prove the pipeline (agent -> decoder -> rule -> alert).
+  It is NOT a detection of real attacker behaviour.
+  Known false positive: it also fires on commands that merely search for the marker
+  (see day-07-custom-detection-rule/README.md, section 6).
+-->
+<group name="local,windows,powershell,">
+  <rule id="100100" level="7">
+    <if_sid>91802</if_sid>
+    <field name="win.eventdata.scriptBlockText" type="pcre2">WAZUH_DAY7_CUSTOM_RULE_TEST</field>
+    <description>Day 7: Custom PowerShell test marker detected.</description>
+  </rule>
+</group>
